@@ -24,6 +24,30 @@
           "value": "该同余把整数系数半迭代在模 $3$ 下可能出现的非零项限制在次数 $1,3,9,\\ldots$。"
         }
       },
+      "review": {
+        "boundary_cases": "The even-degree clause includes degree zero. Degree one has coefficient one and belongs to the exception at exponent zero.",
+        "correspondence": {
+          "conclusion": "The target requires a normalized series and integer coefficients for every such series at all degrees, with divisibility by three at off-power degrees.",
+          "correspondence": "The excerpts and Lean fragments match frozen source bytes. The target uses n as degree, and the sequence term at index j uses degree 2*j+1.",
+          "definitions": "IsGF requires a rational formal series with zero even coefficients, first coefficient one and formal self-composition equal to X + 4 * X ^ 3.",
+          "hypotheses": "The universal assertion assumes IsGF. The congruence alone adds the condition that the coefficient degree is outside the natural powers of three.",
+          "reviewer": "site-review-6TKALTRvyA-8PWCqVWa0_w0xW1KvA7brI4J7RkD4vfU",
+          "scope": "This target covers the sole source conjecture for x + 4*x^3 and leaves the residues at powers of three unrestricted.",
+          "source_statement": "OEIS A107099 COMMENTS states that coefficients vanish modulo three except at powers of three. The heading and EXAMPLE specify the series."
+        },
+        "dependencies": "The heading, OFFSET, EXAMPLE and COMMENTS supply the source data. The target uses Mathlib formal substitution and integer modular equality.",
+        "domains": "A is a formal series over ℚ. Sequence indexes, degrees and exponents are natural numbers. The integer coefficient is cast into ℚ.",
+        "evidence": {
+          "audit_sha256": "9ca5bc74450c0e85739323d4fecaf5e1f687f6ab5ea332b6b839b226474f4ad8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aef1be470d71492ad2a9dea31be4c38dc7310ea55329b0b374fcdabf40270b34"
+        },
+        "nonvacuity": "The first conjunct requires a normalized series. Every series satisfying the same predicate is subject to the coefficient claims.",
+        "preparer": "site-publication-b41be7935207480d2b07f19e5aeec1e9704b7547",
+        "reviewer": "site-review-6TKALTRvyA-8PWCqVWa0_w0xW1KvA7brI4J7RkD4vfU",
+        "source_sha256": "d6952e38f2bb8dc858f4cb75000386d3c01afb639ec1e41c7097ec70767fb060",
+        "target_digest": "352dd58778e35fea30b3e79fc336ad06fb4a372c3cc3e2e8a2c314c88ee8415b"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b41be7935207480d2b07f19e5aeec1e9704b7547",
         "sha256": "d6952e38f2bb8dc858f4cb75000386d3c01afb639ec1e41c7097ec70767fb060"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "352dd58778e35fea30b3e79fc336ad06fb4a372c3cc3e2e8a2c314c88ee8415b"
     }
   }

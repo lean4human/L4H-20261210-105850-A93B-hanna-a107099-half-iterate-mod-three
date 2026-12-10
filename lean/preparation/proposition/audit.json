@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The n = 0 instance gives a zero constant term, which permits formal self-substitution.",
+      "clause": "odd_series",
+      "conclusion": "The predicate requires coeff (2*n) A = 0 at every natural index n, which expresses the source expansion parity.",
+      "definitions": "The heading expands A in exponents 2*j+1. Coefficients at every complementary even degree therefore vanish.",
+      "dependencies": "Mathlib PowerSeries and coeff express the oddness constraint over ℚ. The heading fixes the ordinary series convention.",
+      "hypotheses": "Oddness is one conjunct of IsGF and applies to every series admitted by the universal conclusion.",
+      "nonvacuity": "The existential conjunct demands a series with this parity condition and both other normalization conditions.",
+      "quantifiers": "A ranges over PowerSeries ℚ, and each natural index in the oddness condition supplies the even degree 2*n.",
+      "scope_and_credit": "The odd-power expansion comes from Hanna’s entry heading. The fixed TrureTuring IsGF uses the same parity condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence has offset zero, and the corresponding coefficient at degree 2*0+1 equals one.",
+      "clause": "linear_normalization",
+      "conclusion": "This conjunct fixes the coefficient of x to the rational number one for each normalized series.",
+      "definitions": "The notation [x] selects the degree-one power-series coefficient. Lean writes it as coeff 1 A.",
+      "dependencies": "The linear normalization comes from EXAMPLE and the index-zero convention from OFFSET and the heading.",
+      "hypotheses": "The first term of the source EXAMPLE is 1*x. The manuscript includes that normalization with oddness and self-composition.",
+      "nonvacuity": "The target demands a series with this coefficient, and the source example agrees at the initial degree.",
+      "quantifiers": "The first-degree condition applies to each IsGF series and to the witness of the existential conjunct.",
+      "scope_and_credit": "The displayed normalization is part of Hanna’s generating function. The pinned IsGF formalizes the same condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The series equation includes degree zero, and the degree-one coefficients on both sides equal one under the normalization.",
+      "clause": "self_composition",
+      "conclusion": "The equation makes A a compositional half-iterate of the specific cubic in the OEIS heading.",
+      "definitions": "PowerSeries.subst A A composes a rational formal power series with itself. The right-hand side is X + 4 * X ^ 3.",
+      "dependencies": "Mathlib formal substitution uses the source’s zero constant term, and the heading fixes the cubic coefficient at 4.",
+      "hypotheses": "The oddness conjunct supplies zero constant coefficient, and the degree-one condition fixes the leading normalization.",
+      "nonvacuity": "The existence obligation explicitly asks for a formal series satisfying this exact composition equation.",
+      "quantifiers": "Self-composition is required of every IsGF series, including the witness in the existence conjunct.",
+      "scope_and_credit": "The equation comes from the A107099 heading. Its parameter is fixed at 4 in the frozen target and pinned result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term a(0) has degree one. The power-of-three exception tests coefficient degree, so this degree corresponds to exponent zero.",
+      "clause": "sequence_index",
+      "conclusion": "Specializing the Lean coefficient binder to degree 2*j+1 gives the coefficient denoted by a(j) in the source.",
+      "definitions": "The OEIS term a(j) names coeff (2*j+1) A. The Lean statement uses coeff directly at any natural degree.",
+      "dependencies": "The heading, OFFSET, EXAMPLE and PROG agree on the index-to-degree map. PROG writes a(n) = b(2*n+1).",
+      "hypotheses": "The heading supplies the odd exponents and OFFSET starts the sequence at zero. The index convention adds no premise to IsGF.",
+      "nonvacuity": "The existential witness provides a series with coefficients at all indexes j. EXAMPLE starts with a(0) = 1 and a(1) = 2.",
+      "quantifiers": "Every natural sequence index j corresponds to the natural degree 2*j+1 covered by the universal target.",
+      "scope_and_credit": "This is the indexing convention of Hanna’s sequence. The coefficient goal specializes to those indices directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness has constant coefficient zero and degree-one coefficient one, as required by the normalization.",
+      "clause": "existence",
+      "conclusion": "The initial conjunct requires existence of a series satisfying all three normalization conditions simultaneously.",
+      "definitions": "The witness must satisfy the full IsGF predicate of oddness, linear coefficient one and formal self-composition.",
+      "dependencies": "The heading and example identify the intended series. The pinned result at lines 378–379 proves this conjunct.",
+      "hypotheses": "The source presents the generating function with the given expansion. The archive binding formulation explicitly demands a witness.",
+      "nonvacuity": "The witness makes the universal class inhabited. The pinned result supplies a rational IsGF witness.",
+      "quantifiers": "The existential quantifier ranges over PowerSeries ℚ and precedes the separate universal coefficient statement.",
+      "scope_and_credit": "Existence makes explicit the series presented by the OEIS entry and forms part of the archive’s binding claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero uses m = 0 and degree one uses m = 1. Integrality covers the other powers of three as well.",
+      "clause": "universal_integrality",
+      "conclusion": "Every coefficient lies in the image of the integers in ℚ, so the modular assertion concerns that same integer coefficient.",
+      "definitions": "The equality compares coeff n A with the rational cast of m and supplies the representative used in the congruence.",
+      "dependencies": "Archive line 15 records integrality. The fixed result obtains the integer witness and cast equality at lines 385–387.",
+      "hypotheses": "The sole premise on the series is IsGF. Integrality is required for every degree independently of the power-of-three test.",
+      "nonvacuity": "The initial conjunct supplies a normalized series, giving content to integrality for every admissible series.",
+      "quantifiers": "For each rational series satisfying IsGF and each natural degree n, the target existentially binds an integer m.",
+      "scope_and_credit": "The source is an integer sequence. The archive makes full coefficient integrality explicit in the binding claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is covered by off-power vanishing. Degree one is excepted by k = 0 and remains subject to integrality.",
+      "clause": "off_power_congruence",
+      "conclusion": "At every off-power degree, three divides the integer coefficient. The implication leaves residues at powers of three unrestricted.",
+      "definitions": "The same integer m from the coefficient equality is used in Int.ModEq with residue zero and modulus three.",
+      "dependencies": "OEIS COMMENTS fixes the implication and modulus. The pinned result at lines 388–390 establishes that integer congruence.",
+      "hypotheses": "The modular conclusion has premise ¬ ∃ k : ℕ, n = 3 ^ k, inside the universal assertion over IsGF series.",
+      "nonvacuity": "The target supplies a normalized solution, and the off-power set contains natural degrees such as zero and five.",
+      "quantifiers": "The condition applies to every admitted A and natural degree n lacking a natural exponent k with n = 3^k.",
+      "scope_and_credit": "This is Hanna’s sole A107099 conjecture. A formula at the exceptional degrees is a distinct TrureTuring archive follow-up.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aef1be470d71492ad2a9dea31be4c38dc7310ea55329b0b374fcdabf40270b34",
+  "repository": "lean4human/L4H-20261210-105850-A93B-hanna-a107099-half-iterate-mod-three",
+  "reviewer_operation": "site-review-6TKALTRvyA-8PWCqVWa0_w0xW1KvA7brI4J7RkD4vfU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry heading, OFFSET and EXAMPLE fix the odd generating series, the cubic self-composition equation, the index convention and the linear term. The sole COMMENTS item asks for off-power vanishing modulo three. The archive binding formulation makes existence and full integer representability explicit. The target expresses both obligations, preserves the one-way congruence and uses the same integer in the coefficient equality and congruence. The parameter, exceptional-residue and growth questions are separate archive follow-ups.",
+  "source_digest": "d6952e38f2bb8dc858f4cb75000386d3c01afb639ec1e41c7097ec70767fb060",
+  "target_id": "proposition"
+}

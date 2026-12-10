@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Call a formal power series $A(x)\\in\\mathbb{Q}[[x]]$ normalized if all its even-degree coefficients vanish",
+      "id": "odd_series",
+      "lean_fragment": "def HannaA107099.IsGF (A : PowerSeries ℚ) : Prop :=\n  (∀ n : ℕ, coeff (2 * n) A = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$[x]A(x)=1$",
+      "id": "linear_normalization",
+      "lean_fragment": "coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(A(x))=x+4x^3$ under formal composition",
+      "id": "self_composition",
+      "lean_fragment": "PowerSeries.subst A A = X + 4 * X ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS sequence is indexed by $a(j)=[x^{2j+1}]A(x)$ for $j\\ge 0$.",
+      "id": "sequence_index",
+      "lean_fragment": "∀ n : ℕ,\n      ∃ m : ℤ, coeff n A = (m : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a normalized series exists",
+      "id": "existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, HannaA107099.IsGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every normalized series $A(x)$ and every nonnegative integer $n$, there is an integer $m$ with $[x^n]A(x)=m$ in $\\mathbb{Q}$",
+      "id": "universal_integrality",
+      "lean_fragment": "∀ A : PowerSeries ℚ, HannaA107099.IsGF A → ∀ n : ℕ,\n      ∃ m : ℤ, coeff n A = (m : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever $n$ is outside the set $\\{3^k:k=0,1,2,\\ldots\\}$, prove that $m\\equiv 0\\pmod{3}$.",
+      "id": "off_power_congruence",
+      "lean_fragment": "((¬ ∃ k : ℕ, n = 3 ^ k) → m ≡ 0 [ZMOD 3])",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b41be7935207480d2b07f19e5aeec1e9704b7547",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the normalized rational series and requires existence, integrality at every degree, and divisibility by three off the powers of three.",
+      "credit": "Paul D. Hanna is credited for the OEIS A107099 conjecture. The AUTHOR field dates the entry to 13 May 2005. The cited fixed TrureTuring result supplies the formal proof.",
+      "motivation": "Hanna’s conjecture asks whether the cubic half-iterate has modulo-three support contained in the powers of three.",
+      "statement": "Prove that a normalized series exists and that, for every normalized series $A(x)$ and every nonnegative integer $n$, there is an integer $m$ with $[x^n]A(x)=m$ in $\\mathbb{Q}$. Whenever $n$ is outside the set $\\{3^k:k=0,1,2,\\ldots\\}$, prove that $m\\equiv 0\\pmod{3}$.",
+      "title": "Hanna’s modulo 3 conjecture for the cubic half-iterate (OEIS A107099)"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确要求归一化有理形式幂级数存在，要求每个此类级数的各次系数均为整数，并要求三的幂以外的次数上系数被三整除。",
+      "credit": "原猜想归于 Paul D. Hanna 的 OEIS A107099 条目，AUTHOR 栏记载条目的日期 2005 年 5 月 13 日。所引的固定 TrureTuring 声明给出形式化证明。",
+      "motivation": "Hanna 的生成函数猜想询问，三次多项式半迭代模三后可能非零的次数是否都为三的幂。",
+      "statement": "证明归一化的幂级数存在，并且对每个归一化的幂级数 $A(x)$ 和每个非负整数 $n$，都存在整数 $m$，使得在 $\\mathbb{Q}$ 中有 $[x^n]A(x)=m$。当 $n$ 不属于集合 $\\{3^k:k=0,1,2,\\ldots\\}$ 时，证明 $m\\equiv 0\\pmod{3}$。",
+      "title": "Hanna 的三次多项式半迭代模 3 猜想（OEIS A107099）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105850-A93B-hanna-a107099-half-iterate-mod-three",
+  "review_scope": {
+    "boundary_cases": "The even-degree clause includes degree zero. Degree one has coefficient one and belongs to the exception at exponent zero.",
+    "correspondence": {
+      "conclusion": "The target requires a normalized series and integer coefficients for every such series at all degrees, with divisibility by three at off-power degrees.",
+      "correspondence": "The excerpts and Lean fragments match frozen source bytes. The target uses n as degree, and the sequence term at index j uses degree 2*j+1.",
+      "definitions": "IsGF requires a rational formal series with zero even coefficients, first coefficient one and formal self-composition equal to X + 4 * X ^ 3.",
+      "hypotheses": "The universal assertion assumes IsGF. The congruence alone adds the condition that the coefficient degree is outside the natural powers of three.",
+      "reviewer": "site-review-6TKALTRvyA-8PWCqVWa0_w0xW1KvA7brI4J7RkD4vfU",
+      "scope": "This target covers the sole source conjecture for x + 4*x^3 and leaves the residues at powers of three unrestricted.",
+      "source_statement": "OEIS A107099 COMMENTS states that coefficients vanish modulo three except at powers of three. The heading and EXAMPLE specify the series."
+    },
+    "dependencies": "The heading, OFFSET, EXAMPLE and COMMENTS supply the source data. The target uses Mathlib formal substitution and integer modular equality.",
+    "domains": "A is a formal series over ℚ. Sequence indexes, degrees and exponents are natural numbers. The integer coefficient is cast into ℚ.",
+    "nonvacuity": "The first conjunct requires a normalized series. Every series satisfying the same predicate is subject to the coefficient claims.",
+    "preparer": "site-publication-b41be7935207480d2b07f19e5aeec1e9704b7547",
+    "reviewer": "site-review-6TKALTRvyA-8PWCqVWa0_w0xW1KvA7brI4J7RkD4vfU",
+    "source_sha256": "d6952e38f2bb8dc858f4cb75000386d3c01afb639ec1e41c7097ec70767fb060",
+    "target_digest": "352dd58778e35fea30b3e79fc336ad06fb4a372c3cc3e2e8a2c314c88ee8415b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A107099, COMMENTS, “Coefficients [x^n] A(x) = 0 (mod 3) except at n = 3^k (conjecture).” The entry heading gives the equation and the odd exponents. EXAMPLE gives the linear coefficient.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence in OEIS A107099. The cited TrureTuring theorem proves existence of a normalized series, integrality for every normalized solution, and divisibility by three in every degree outside the powers of three.",
+    "revision": "b41be7935207480d2b07f19e5aeec1e9704b7547",
+    "sha256": "d6952e38f2bb8dc858f4cb75000386d3c01afb639ec1e41c7097ec70767fb060"
+  },
+  "source_digest": "d6952e38f2bb8dc858f4cb75000386d3c01afb639ec1e41c7097ec70767fb060",
+  "sources": {
+    "README.md": {
+      "sha256": "d6952e38f2bb8dc858f4cb75000386d3c01afb639ec1e41c7097ec70767fb060"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef HannaA107099.IsGF (A : PowerSeries ℚ) : Prop :=\n  (∀ n : ℕ, coeff (2 * n) A = 0) ∧\n    coeff 1 A = 1 ∧\n    PowerSeries.subst A A = X + 4 * X ^ 3\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, HannaA107099.IsGF A) ∧\n    ∀ A : PowerSeries ℚ, HannaA107099.IsGF A → ∀ n : ℕ,\n      ∃ m : ℤ, coeff n A = (m : ℚ) ∧\n        ((¬ ∃ k : ℕ, n = 3 ^ k) → m ≡ 0 [ZMOD 3])\n",
+    "state": "preparing",
+    "target_digest": "352dd58778e35fea30b3e79fc336ad06fb4a372c3cc3e2e8a2c314c88ee8415b"
+  },
+  "target_id": "proposition"
+}
