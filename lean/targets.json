@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105850-A93B-hanna-a107099-half-iterate-mod-three",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that a normalized series exists and that, for every normalized series $A(x)$ and every nonnegative integer $n$, there is an integer $m$ with $[x^n]A(x)=m$ in $\\mathbb{Q}$. Whenever $n$ is outside the set $\\{3^k:k=0,1,2,\\ldots\\}$, prove that $m\\equiv 0\\pmod{3}$.",
+          "title": "Hanna’s modulo 3 conjecture for the cubic half-iterate (OEIS A107099)",
+          "value": "The congruence confines the support of the integral half-iterate modulo $3$ to degrees $1,3,9,\\ldots$."
+        },
+        "zh": {
+          "statement": "证明归一化的幂级数存在，并且对每个归一化的幂级数 $A(x)$ 和每个非负整数 $n$，都存在整数 $m$，使得在 $\\mathbb{Q}$ 中有 $[x^n]A(x)=m$。当 $n$ 不属于集合 $\\{3^k:k=0,1,2,\\ldots\\}$ 时，证明 $m\\equiv 0\\pmod{3}$。",
+          "title": "Hanna 的三次多项式半迭代模 3 猜想（OEIS A107099）",
+          "value": "该同余把整数系数半迭代在模 $3$ 下可能出现的非零项限制在次数 $1,3,9,\\ldots$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A107099, COMMENTS, “Coefficients [x^n] A(x) = 0 (mod 3) except at n = 3^k (conjecture).” The entry heading gives the equation and the odd exponents. EXAMPLE gives the linear coefficient.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the congruence in OEIS A107099. The cited TrureTuring theorem proves existence of a normalized series, integrality for every normalized solution, and divisibility by three in every degree outside the powers of three.",
+        "revision": "b41be7935207480d2b07f19e5aeec1e9704b7547",
+        "sha256": "d6952e38f2bb8dc858f4cb75000386d3c01afb639ec1e41c7097ec70767fb060"
+      },
+      "state": "preparing",
+      "target_digest": "352dd58778e35fea30b3e79fc336ad06fb4a372c3cc3e2e8a2c314c88ee8415b"
+    }
+  }
 }
